@@ -11,7 +11,7 @@ def test_grid_extraction():
     print("Output folder created")
     
     # File paths
-    test_image = Path("src/raetsel.jpg")
+    test_image = Path("Test Image/raetsel.jpg")
     print(f"Image path: {test_image.absolute()}")
     
     # Check if file exists

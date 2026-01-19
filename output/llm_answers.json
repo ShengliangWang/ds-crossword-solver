@@ -1,0 +1,316 @@
+[
+  {
+    "cell_id": "(F,4)",
+    "question": "Abk. In- dustrie- u. Handels- kammer",
+    "direction": "down",
+    "answer_length": 3,
+    "arrow_cell": "(F,5)",
+    "candidates": [
+      "IHK"
+    ],
+    "answer": "IHK"
+  },
+  {
+    "cell_id": "(J,5)",
+    "question": "nordi- 1 scher Hirsch",
+    "direction": "down",
+    "answer_length": 3,
+    "arrow_cell": "(J,6)",
+    "candidates": [
+      "REH"
+    ],
+    "answer": "REH"
+  },
+  {
+    "cell_id": "(G,6)",
+    "question": "chemi- sches Element",
+    "direction": "right",
+    "answer_length": 3,
+    "arrow_cell": "(H,6)",
+    "candidates": [
+      "BOR",
+      "JOD",
+      "IOD"
+    ],
+    "answer": "BOR"
+  },
+  {
+    "cell_id": "(C,11)",
+    "question": "Wind am Garda- see",
+    "direction": "right",
+    "answer_length": 3,
+    "arrow_cell": "(D,11)",
+    "candidates": [
+      "ORA"
+    ],
+    "answer": "ORA"
+  },
+  {
+    "cell_id": "(I,1)",
+    "question": "bestän- dig gleich- bleibend",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(J,1)",
+    "candidates": [
+      "STET",
+      "FEST"
+    ],
+    "answer": "STET"
+  },
+  {
+    "cell_id": "(A,2)",
+    "question": "über- lieferte Erzäh- una",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(B,2)",
+    "candidates": [
+      "SAGE",
+      "MAER",
+      "EPOS"
+    ],
+    "answer": "SAGE"
+  },
+  {
+    "cell_id": "(F,2)",
+    "question": "Freude Sinnlich- keit Ver- langen",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(G,2)",
+    "candidates": [
+      "LUST",
+      "GIER"
+    ],
+    "answer": "LUST"
+  },
+  {
+    "cell_id": "(D,4)",
+    "question": "zum Nenn- wert (Bankw.)",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(D,5)",
+    "candidates": [
+      "PARI"
+    ],
+    "answer": "PARI"
+  },
+  {
+    "cell_id": "(I,4)",
+    "question": "blass- roter Farbton",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(I,5)",
+    "candidates": [
+      "ROSA",
+      "ROSE",
+      "PINK"
+    ],
+    "answer": "ROSA"
+  },
+  {
+    "cell_id": "(F,8)",
+    "question": "altes Apothe- ker- gewicht",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(G,8)",
+    "candidates": [
+      "GRAN",
+      "LOTH",
+      "UNZE"
+    ],
+    "answer": "GRAN"
+  },
+  {
+    "cell_id": "(D,9)",
+    "question": "offener Güter- wagen",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(D,10)",
+    "candidates": [
+      "LORE"
+    ],
+    "answer": "LORE"
+  },
+  {
+    "cell_id": "(F,9)",
+    "question": "Teil- zahlung",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(F,10)",
+    "candidates": [
+      "RATE",
+      "TEIL",
+      "GELD"
+    ],
+    "answer": "RATE"
+  },
+  {
+    "cell_id": "(A,1)",
+    "question": "Sohn Abra- hams im A T.",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(B,1)",
+    "candidates": [
+      "ISAAK",
+      "MEDAN",
+      "SHUAH"
+    ],
+    "answer": "ISAAK"
+  },
+  {
+    "cell_id": "(D,1)",
+    "question": "früheres russ. Längen- maß",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(E,1)",
+    "candidates": [
+      "WERST",
+      "LOKOT",
+      "DIUYM"
+    ],
+    "answer": "WERST"
+  },
+  {
+    "cell_id": "(F,1)",
+    "question": "glän- zend spiegel- alatt",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(G,1)",
+    "candidates": [
+      "BLANK",
+      "GLATT",
+      "EISIG"
+    ],
+    "answer": "BLANK"
+  },
+  {
+    "cell_id": "(A,9)",
+    "question": "franzö- sisches Physiker- ehepaar",
+    "direction": "right",
+    "answer_length": 6,
+    "arrow_cell": "(A,8)",
+    "candidates": [
+      "CURIES",
+      "JOLIOT"
+    ],
+    "answer": "CURIES"
+  },
+  {
+    "cell_id": "(A,11)",
+    "question": "Alpen- gipfel in Süd- tirol",
+    "direction": "right",
+    "answer_length": 6,
+    "arrow_cell": "(A,10)",
+    "candidates": [
+      "ORTLER"
+    ],
+    "answer": "ORTLER"
+  },
+  {
+    "cell_id": "(A,12)",
+    "question": "Roman v H. Mann Profes- sor ...",
+    "direction": "right",
+    "answer_length": 5,
+    "arrow_cell": "(B,12)",
+    "candidates": [
+      "UNRAT"
+    ],
+    "answer": "UNRAT"
+  },
+  {
+    "cell_id": "(A,13)",
+    "question": "Gesichts- ausdruck",
+    "direction": "right",
+    "answer_length": 5,
+    "arrow_cell": "(B,13)",
+    "candidates": [
+      "MIENE",
+      "MIMIK",
+      "BLICK"
+    ],
+    "answer": "MIENE"
+  },
+  {
+    "cell_id": "(C,1)",
+    "question": "Fach- medi- ziner",
+    "direction": "down",
+    "answer_length": 9,
+    "arrow_cell": "(C,2)",
+    "answer": "AUGENARZT",
+    "candidates": [
+      "AUGENARZT"
+    ]
+  },
+  {
+    "cell_id": "(H,1)",
+    "question": "Initiator Schöpfer",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(H,2)",
+    "candidates": [
+      "URHEBER",
+      "STIFTER",
+      "ANREGER"
+    ],
+    "answer": "URHEBER"
+  },
+  {
+    "cell_id": "(A,4)",
+    "question": "Lang- zeit- ticket",
+    "direction": "right",
+    "answer_length": 10,
+    "arrow_cell": "(A,3)",
+    "candidates": [
+      "DAUERKARTE",
+      "DAUERVISUM",
+      "FAHRSCHEIN"
+    ],
+    "answer": "DAUERKARTE"
+  },
+  {
+    "cell_id": "(A,6)",
+    "question": ". Zweifler",
+    "direction": "right",
+    "answer_length": 9,
+    "arrow_cell": "(A,5)",
+    "candidates": [
+      "SKEPTIKER"
+    ],
+    "answer": "SKEPTIKER"
+  },
+  {
+    "cell_id": "(B,6)",
+    "question": "Zylinder- volumen (Motor)",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(B,7)",
+    "candidates": [
+      "HUBRAUM",
+      "VOLUMEN"
+    ],
+    "answer": "HUBRAUM"
+  },
+  {
+    "cell_id": "(E,6)",
+    "question": "Haupt- stadt des Iran",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(E,7)",
+    "candidates": [
+      "TEHERAN"
+    ],
+    "answer": "TEHERAN"
+  },
+  {
+    "cell_id": "(A,7)",
+    "question": "a Milch- produkt",
+    "direction": "right",
+    "answer_length": 9,
+    "arrow_cell": "(B,7)",
+    "candidates": [
+      "HARTKAESE",
+      "WEICHKASE",
+      "QUARKKASE"
+    ],
+    "answer": "HARTKAESE"
+  }
+]

@@ -4,16 +4,18 @@ import numpy as np
 from pathlib import Path
 import pytesseract
 from typing import Dict, Tuple, Optional
+DEBUG_CELL_DIR = Path("output/cell_debug")
+import re
+
 
 # Tesseract configuration
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
 class Direction(Enum):
     RIGHT = "right"
+    LEFT = "left" 
+    UP = "up"   
     DOWN = "down"
-    UP_RIGHT = "up_right"
-    DOWN_RIGHT = "down_right"
-    RIGHT_DOWN = "right_down"
     NONE = "none"
 
 # Global constants
@@ -102,8 +104,25 @@ def extract_grid(image_path: Path) -> Tuple[np.ndarray, Dict, Dict]:
                     debug_dir = Path("output/arrow_debug")
                     debug_dir.mkdir(parents=True, exist_ok=True)
                 
-                cell_info = extract_cell_info(masked_grid, coordinates)
+                # --- OCR image: use pre-cleaned full image ---
+                ocr_clean_path = Path("output/ocr_clean_full.png")
+                ocr_img = cv2.imread(str(ocr_clean_path), cv2.IMREAD_GRAYSCALE)
+                if ocr_img is None:
+                    raise FileNotFoundError(
+                        f"Cannot load {ocr_clean_path}. Run ocr full image.py first to generate it."
+                    )
+
+# Ensure same size as masked_grid (important!)
+                mh, mw = masked_grid.shape[:2]
+                if ocr_img.shape[0] != mh or ocr_img.shape[1] != mw:
+                    print(f"⚠️ ocr_clean_full.png size {ocr_img.shape[::-1]} != warped size {(mw, mh)}; resizing OCR image.")
+                    ocr_img = cv2.resize(ocr_img, (mw, mh), interpolation=cv2.INTER_NEAREST)
+
+                cell_info = extract_cell_info(ocr_img, coordinates)
                 return indexed_grid, coordinates, cell_info
+
+                # cell_info = extract_cell_info(masked_grid, coordinates)
+                # return indexed_grid, coordinates, cell_info
     
     raise RuntimeError("Grid not found")
 
@@ -155,11 +174,23 @@ def to_grayscale(cell_img: np.ndarray) -> np.ndarray:
     return cell_img
 
 def has_text_content(cell_img: np.ndarray) -> bool:
-    """Quickly checks if a cell contains text"""
     gray = to_grayscale(cell_img)
-    _, binary = cv2.threshold(gray, 200, 255, cv2.THRESH_BINARY)
-    black_ratio = np.sum(binary == 0) / binary.size
-    return black_ratio > TEXT_THRESHOLD
+
+    # 去掉边框区域（很关键）
+    h, w = gray.shape[:2]
+    pad = max(2, int(min(h, w) * 0.10))  # 10% 边缘
+    inner = gray[pad:h-pad, pad:w-pad]
+    if inner.size == 0:
+        inner = gray
+
+    # 二值化（文字更容易变黑）
+    _, binary = cv2.threshold(inner, 200, 255, cv2.THRESH_BINARY)
+
+    black_ratio = np.mean(binary == 0)
+
+    # 阈值调低：0.02~0.05 更合理
+    return black_ratio > 0.03
+
 
 def extract_text(cell_img: np.ndarray) -> str:
     """Extracts and cleans text from a cell"""
@@ -169,54 +200,115 @@ def extract_text(cell_img: np.ndarray) -> str:
     except Exception:
         return ""
 
+def clean_ocr_text(text: str) -> str:
+    if not text:
+        return ""
+
+    # 1) 统一替换常见 OCR 垃圾符号为空格
+    text = re.sub(r"[‘’‚“”\"']", "", text)
+    text = re.sub(r"[\[\]{}<>/\\|~=]", " ", text)
+    text = re.sub(r"[;:,]", " ", text)
+
+    # 2) 只保留：字母 数字 空格 - . ( )
+    text = re.sub(
+        r"[^A-Za-z0-9ÄÖÜäöüß\-\.\(\)\s]",
+        " ",
+        text
+    )
+
+    # 3) 合并多余空格
+    text = re.sub(r"\s+", " ", text)
+
+    return text.strip()
+
 def extract_cell_info(image: np.ndarray, coordinates: Dict) -> Dict:
     """Extracts information from all cells with questions"""
     print(f"Analyzing {len(coordinates)} cells...")
-    
+
+    if DEBUG:
+        DEBUG_CELL_DIR = Path("output/cell_debug")
+        DEBUG_CELL_DIR.mkdir(parents=True, exist_ok=True)
+
     cell_info = {}
     cells_with_text = 0
-    
+
     for idx, (cell_id, coord) in enumerate(coordinates.items(), 1):
         if idx % 20 == 0:
             print(f"Progress: {idx}/{len(coordinates)}")
-        
+
         try:
             x1, y1 = coord['top_left']
             x2, y2 = coord['bottom_right']
+
+            # 你当前的切法
             cell_img = image[y1:y2, x1:x2]
-            
             if cell_img.size == 0:
                 continue
-            
+
+            # ✅ 特别调试：无论如何都保存 A5 的原始切块
+            if DEBUG and cell_id == "(A,5)":
+                cv2.imwrite(str(Path("output/cell_debug") / "A5_raw.png"), cell_img)
+
+            # 先判断是否有文字
             if not has_text_content(cell_img):
+                # ✅ 可选：也保存“被判定没文字”的格子（数量会很多）
+                # if DEBUG:
+                #     cv2.imwrite(str(DEBUG_CELL_DIR / f"{cell_id}_noText.png"), cell_img)
                 continue
-            
+
             cells_with_text += 1
-            text = extract_text(cell_img)
-            
+
+            # ✅ 保存“有文字”的格子（OCR 前输入长什么样）
+            if DEBUG:
+                safe_name = cell_id.replace("(", "").replace(")", "").replace(",", "_")
+                cv2.imwrite(str(DEBUG_CELL_DIR / f"{safe_name}_ocrInput.png"), cell_img)
+
+
+            raw_text = extract_text(cell_img)
+            text = clean_ocr_text(raw_text)
+            text = (text or "").strip()
+# 1) 必须至少有 3 个字母（含德语变音）
+            letters = re.findall(r"[A-Za-zÄÖÜäöüß]", text)
+            if len(letters) < 3:
+                continue
+
+# 2) 字母占比要够高（否则基本是 /;[] 这种噪声）
+            ratio = len(letters) / max(1, len(text))
+            if ratio < 0.60:
+                continue
+
+# 3) 太多奇怪符号也丢掉
+            bad = re.findall(r"[/\[\]{}<>|^~=]", text)
+            if len(bad) >= 2:
+                continue
+            # ✅ 保存 OCR 输出到一个 txt，方便对照
+            if DEBUG:
+                with open(DEBUG_CELL_DIR / "ocr_results.txt", "a", encoding="utf-8") as f:
+                    f.write(f"{cell_id}\t{text}\n")
+
             if len(text) < MIN_TEXT_LENGTH:
                 continue
-            
+
             print(f"\nAnalyzing {cell_id}: '{text[:30]}...'")
-            
-            # Store cell info without direction (to be added later)
+
             cell_info[cell_id] = {
                 'text': text,
                 'direction': Direction.NONE,
                 'answer_length': 0
             }
             print(f"✓ Text extracted")
-        
+
         except Exception as e:
             print(f"Error {cell_id}: {e}")
             continue
-    
+
     print(f"\n{'='*50}")
     print(f"Summary: {cells_with_text} cells with text")
     print(f"         {len(cell_info)} questions detected")
     print(f"{'='*50}")
-    
+
     return cell_info
+
 
 def main():
     try:

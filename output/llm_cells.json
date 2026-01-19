@@ -1,0 +1,184 @@
+[
+  {
+    "cell_id": "(A,1)",
+    "question": "Sohn Abra- hams im A T.",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(B,1)"
+  },
+  {
+    "cell_id": "(C,1)",
+    "question": "Fach- medi- ziner",
+    "direction": "down",
+    "answer_length": 9,
+    "arrow_cell": "(C,2)"
+  },
+  {
+    "cell_id": "(D,1)",
+    "question": "früheres russ. Längen- maß",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(E,1)"
+  },
+  {
+    "cell_id": "(F,1)",
+    "question": "glän- zend spiegel- alatt",
+    "direction": "down",
+    "answer_length": 5,
+    "arrow_cell": "(G,1)"
+  },
+  {
+    "cell_id": "(H,1)",
+    "question": "Initiator Schöpfer",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(H,2)"
+  },
+  {
+    "cell_id": "(I,1)",
+    "question": "bestän- dig gleich- bleibend",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(J,1)"
+  },
+  {
+    "cell_id": "(A,2)",
+    "question": "über- lieferte Erzäh- una",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(B,2)"
+  },
+  {
+    "cell_id": "(F,2)",
+    "question": "Freude Sinnlich- keit Ver- langen",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(G,2)"
+  },
+  {
+    "cell_id": "(A,4)",
+    "question": "Lang- zeit- ticket",
+    "direction": "right",
+    "answer_length": 10,
+    "arrow_cell": "(A,3)"
+  },
+  {
+    "cell_id": "(D,4)",
+    "question": "zum Nenn- wert (Bankw.)",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(D,5)"
+  },
+  {
+    "cell_id": "(F,4)",
+    "question": "Abk. In- dustrie- u. Handels- kammer",
+    "direction": "down",
+    "answer_length": 3,
+    "arrow_cell": "(F,5)"
+  },
+  {
+    "cell_id": "(I,4)",
+    "question": "blass- roter Farbton",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(I,5)"
+  },
+  {
+    "cell_id": "(J,5)",
+    "question": "nordi- 1 scher Hirsch",
+    "direction": "down",
+    "answer_length": 3,
+    "arrow_cell": "(J,6)"
+  },
+  {
+    "cell_id": "(A,6)",
+    "question": ". Zweifler",
+    "direction": "right",
+    "answer_length": 9,
+    "arrow_cell": "(A,5)"
+  },
+  {
+    "cell_id": "(B,6)",
+    "question": "Zylinder- volumen (Motor)",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(B,7)"
+  },
+  {
+    "cell_id": "(E,6)",
+    "question": "Haupt- stadt des Iran",
+    "direction": "down",
+    "answer_length": 7,
+    "arrow_cell": "(E,7)"
+  },
+  {
+    "cell_id": "(G,6)",
+    "question": "chemi- sches Element",
+    "direction": "right",
+    "answer_length": 3,
+    "arrow_cell": "(H,6)"
+  },
+  {
+    "cell_id": "(A,7)",
+    "question": "a Milch- produkt",
+    "direction": "right",
+    "answer_length": 9,
+    "arrow_cell": "(B,7)"
+  },
+  {
+    "cell_id": "(F,8)",
+    "question": "altes Apothe- ker- gewicht",
+    "direction": "right",
+    "answer_length": 4,
+    "arrow_cell": "(G,8)"
+  },
+  {
+    "cell_id": "(A,9)",
+    "question": "franzö- sisches Physiker- ehepaar",
+    "direction": "right",
+    "answer_length": 5,
+    "arrow_cell": "(A,8)"
+  },
+  {
+    "cell_id": "(D,9)",
+    "question": "offener Güter- wagen",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(D,10)"
+  },
+  {
+    "cell_id": "(F,9)",
+    "question": "Teil- zahlung",
+    "direction": "down",
+    "answer_length": 4,
+    "arrow_cell": "(F,10)"
+  },
+  {
+    "cell_id": "(A,11)",
+    "question": "Alpen- gipfel in Süd- tirol",
+    "direction": "right",
+    "answer_length": 6,
+    "arrow_cell": "(A,10)"
+  },
+  {
+    "cell_id": "(C,11)",
+    "question": "Wind am Garda- see",
+    "direction": "right",
+    "answer_length": 3,
+    "arrow_cell": "(D,11)"
+  },
+  {
+    "cell_id": "(A,12)",
+    "question": "Roman v H. Mann Profes- sor ...",
+    "direction": "right",
+    "answer_length": 5,
+    "arrow_cell": "(B,12)"
+  },
+  {
+    "cell_id": "(A,13)",
+    "question": "Gesichts- ausdruck",
+    "direction": "right",
+    "answer_length": 5,
+    "arrow_cell": "(B,13)"
+  }
+]
